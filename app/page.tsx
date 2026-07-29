@@ -75,6 +75,31 @@ const copy = {
         note: "Formatos personalizados",
       },
     ],
+    eventsLabel: "PRESENCIA QUE SE NOTA",
+    eventsTitle: "Tu marca lista para cualquier evento.",
+    eventsIntro:
+      "Diseñamos y producimos sistemas completos para expos, festivales, activaciones y eventos corporativos. Todo coordinado, transportable y listo para destacar.",
+    eventDisplays: [
+      {
+        title: "Stands y exhibidores",
+        body: "Muros gráficos, mostradores y estructuras visuales para crear un espacio que atrae y vende.",
+        image: "/assets/expo-booth.png",
+        alt: "Stand de exposición premium con gráficos personalizados",
+      },
+      {
+        title: "Carpas y activaciones",
+        body: "Carpas, manteles, banderas y displays coordinados para eventos al aire libre y campañas móviles.",
+        image: "/assets/pop-up-display.png",
+        alt: "Carpa promocional y displays gráficos para evento",
+      },
+      {
+        title: "Banners y backdrops",
+        body: "Retráctiles, step-and-repeat, señalización y fondos fotográficos con acabado profesional.",
+        image: "/assets/banner-backdrop.png",
+        alt: "Banners y backdrop personalizados para evento corporativo",
+      },
+    ],
+    eventsCta: "Cotizar displays para mi evento",
     wrapLabel: "WRAPS QUE TRABAJAN POR TU NEGOCIO",
     wrapTitle: "Tu vehículo no solo transporta. Vende.",
     wrapBody:
@@ -145,6 +170,7 @@ const copy = {
       "Serigrafía",
       "Bordado",
       "Impresión digital",
+      "Displays para eventos",
       "Otro",
     ],
     send: "Solicitar cotización",
@@ -221,6 +247,31 @@ const copy = {
         note: "Custom formats",
       },
     ],
+    eventsLabel: "A PRESENCE PEOPLE NOTICE",
+    eventsTitle: "Your brand, ready for any event.",
+    eventsIntro:
+      "We design and produce complete display systems for expos, festivals, activations and corporate events. Coordinated, portable and built to stand out.",
+    eventDisplays: [
+      {
+        title: "Booths and displays",
+        body: "Graphic walls, counters and visual structures that create a space designed to attract and sell.",
+        image: "/assets/expo-booth.png",
+        alt: "Premium trade show booth with custom graphics",
+      },
+      {
+        title: "Tents and activations",
+        body: "Tents, table covers, flags and coordinated displays for outdoor events and mobile campaigns.",
+        image: "/assets/pop-up-display.png",
+        alt: "Promotional event tent and custom graphic displays",
+      },
+      {
+        title: "Banners and backdrops",
+        body: "Retractable banners, step-and-repeat walls, signage and photo backdrops with a professional finish.",
+        image: "/assets/banner-backdrop.png",
+        alt: "Custom banners and backdrop for a corporate event",
+      },
+    ],
+    eventsCta: "Quote displays for my event",
     wrapLabel: "WRAPS THAT WORK FOR YOUR BUSINESS",
     wrapTitle: "Your vehicle doesn’t just drive. It sells.",
     wrapBody:
@@ -291,6 +342,7 @@ const copy = {
       "Screen printing",
       "Embroidery",
       "Digital printing",
+      "Event displays",
       "Other",
     ],
     send: "Request a quote",
@@ -518,6 +570,37 @@ export default function Home() {
                 <b />
                 <b />
                 <b />
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="events-section section-pad" id="eventos">
+        <div className="events-heading" data-reveal>
+          <div>
+            <p className="section-kicker">{t.eventsLabel}</p>
+            <h2>{t.eventsTitle}</h2>
+          </div>
+          <div>
+            <p>{t.eventsIntro}</p>
+            <a className="text-link" href="#contacto">
+              {t.eventsCta}
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div className="events-grid">
+          {t.eventDisplays.map((display, index) => (
+            <article className="event-card" key={display.title} data-reveal>
+              <div className="event-card-image">
+                <img src={display.image} alt={display.alt} />
+                <span>0{index + 1}</span>
+              </div>
+              <div className="event-card-copy">
+                <h3>{display.title}</h3>
+                <p>{display.body}</p>
               </div>
             </article>
           ))}
